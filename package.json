@@ -2,10 +2,10 @@
   "name": "a04_db_build",
   "version": "1.0.0",
   "description": "실습 PRD 기반 회원 정보 데이터베이스 구축 홈페이지",
-  "main": "server.js",
+  "main": "api/index.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
   },
   "dependencies": {
     "express": "^4.22.2"

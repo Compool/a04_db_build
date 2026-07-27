@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('path');
-const db = require('./database'); // better-sqlite3 DB 연결 객체
+const db = require('../database'); // better-sqlite3 DB 연결 객체
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -21,7 +21,7 @@ app.use((req, res, next) => {
 });
 
 // 프론트엔드 정적 파일 서빙
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '../public')));
 
 // 회원가입 API (DML INSERT)
 app.post('/api/register', (req, res) => {

@@ -24,7 +24,7 @@ app.use((req, res, next) => {
 app.use(express.static(path.join(__dirname, '../public')));
 
 // 회원가입 API (DML INSERT)
-app.post('/api/register', (req, res) => {
+app.post(['/api/register', '/register'], (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -50,7 +50,7 @@ app.post('/api/register', (req, res) => {
 });
 
 // 회원 목록 조회 API (DML SELECT)
-app.get('/api/users', (req, res) => {
+app.get(['/api/users', '/users'], (req, res) => {
     try {
         const stmt = db.prepare('SELECT user_id, email, created_at FROM users ORDER BY created_at DESC');
         const rows = stmt.all();
@@ -62,7 +62,7 @@ app.get('/api/users', (req, res) => {
 });
 
 // 선택 회원 삭제 API (DML DELETE)
-app.delete('/api/users', (req, res) => {
+app.delete(['/api/users', '/users'], (req, res) => {
     const { ids } = req.body;
     
     if (!ids || !Array.isArray(ids) || ids.length === 0) {

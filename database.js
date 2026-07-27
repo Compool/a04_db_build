@@ -11,8 +11,9 @@ const dbPath = isVercel
 // JSON DB 초기화
 if (!fs.existsSync(dbPath)) {
     if (isVercel && fs.existsSync(path.resolve(__dirname, 'shop_db.json'))) {
-        // Vercel 배포 시 원본 데이터를 임시 폴더로 복사
-        fs.copyFileSync(path.resolve(__dirname, 'shop_db.json'), dbPath);
+        // Vercel 배포 시 원본 데이터를 임시 폴더로 복사 (권한 문제 방지를 위해 read/write 사용)
+        const initialData = fs.readFileSync(path.resolve(__dirname, 'shop_db.json'), 'utf8');
+        fs.writeFileSync(dbPath, initialData);
     } else {
         fs.writeFileSync(dbPath, JSON.stringify([]));
     }

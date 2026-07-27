@@ -81,12 +81,24 @@ app.delete('/api/users', (req, res) => {
     }
 });
 
-// 서버 시작 (Vercel 환경이 아닐 때만 listen)
+// Vercel 환경이 아닐 때만 listen
 if (!process.env.VERCEL) {
     app.listen(PORT, () => {
         console.log(`[시작] 서버가 http://localhost:${PORT} 에서 실행 중입니다.`);
     });
 }
+
+// 404 Fallback (HTML 대신 JSON 반환)
+app.use((req, res) => {
+    console.log('[404] Route not found:', req.url);
+    res.status(404).json({ error: `요청하신 API 경로(${req.url})를 찾을 수 없습니다.` });
+});
+
+// 전역 에러 핸들러 (HTML 대신 JSON 반환)
+app.use((err, req, res, next) => {
+    console.error('[500] Server Error:', err);
+    res.status(500).json({ error: '서버 내부 오류가 발생했습니다.' });
+});
 
 // Vercel 서버리스 함수를 위한 내보내기
 module.exports = app;

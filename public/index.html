@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 관리 시스템</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Member System</h1>
+            <p>SQLite 실습용 회원가입 및 조회 시스템</p>
+        </header>
+
+        <main>
+            <section class="glass-panel form-section">
+                <h2>회원가입</h2>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">비밀번호</label>
+                        <input type="password" id="password" placeholder="비밀번호를 입력하세요" required>
+                    </div>
+                    <button type="submit" class="btn-primary">가입하기</button>
+                    <div id="message" class="message"></div>
+                </form>
+            </section>
+
+            <section class="glass-panel list-section">
+                <h2>가입된 회원 목록</h2>
+                <div class="list-header">
+                    <button id="deleteBtn" class="btn-danger">선택 삭제</button>
+                    <button id="refreshBtn" class="btn-secondary">새로고침</button>
+                </div>
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAll"></th>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>가입일시</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

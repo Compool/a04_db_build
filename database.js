@@ -2,11 +2,20 @@ const fs = require('fs');
 const path = require('path');
 
 // SQLite 설치 불가 환경(Windows Native Build 실패)을 위한 JSON 파일 기반 임시 Mock DB
-const dbPath = path.resolve(__dirname, 'shop_db.json');
+const isVercel = !!process.env.VERCEL;
+// Vercel(서버리스) 환경은 읽기 전용이므로 /tmp 폴더를 사용
+const dbPath = isVercel 
+    ? path.join('/tmp', 'shop_db.json') 
+    : path.resolve(__dirname, 'shop_db.json');
 
 // JSON DB 초기화
 if (!fs.existsSync(dbPath)) {
-    fs.writeFileSync(dbPath, JSON.stringify([]));
+    if (isVercel && fs.existsSync(path.resolve(__dirname, 'shop_db.json'))) {
+        // Vercel 배포 시 원본 데이터를 임시 폴더로 복사
+        fs.copyFileSync(path.resolve(__dirname, 'shop_db.json'), dbPath);
+    } else {
+        fs.writeFileSync(dbPath, JSON.stringify([]));
+    }
 }
 
 // better-sqlite3 의 API(prepare, run, all)를 동일하게 모방하여 server.js 수정 없이 동작하게 함

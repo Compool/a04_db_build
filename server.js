@@ -81,7 +81,12 @@ app.delete('/api/users', (req, res) => {
     }
 });
 
-// 서버 시작
-app.listen(PORT, () => {
-    console.log(`[시작] 서버가 http://localhost:${PORT} 에서 실행 중입니다.`);
-});
+// 서버 시작 (Vercel 환경이 아닐 때만 listen)
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`[시작] 서버가 http://localhost:${PORT} 에서 실행 중입니다.`);
+    });
+}
+
+// Vercel 서버리스 함수를 위한 내보내기
+module.exports = app;

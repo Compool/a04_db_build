@@ -6,10 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const deleteBtn = document.getElementById('deleteBtn');
     const selectAllCheckbox = document.getElementById('selectAll');
 
+    // API 기본 주소 (Live Server 등 다른 포트에서 열렸을 경우 localhost:3001 사용, 아니면 상대경로)
+    const API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:')
+        ? 'http://localhost:3001/api'
+        : '/api';
+
     // 서버로부터 회원 목록을 가져와서 화면에 표시하는 함수 (SELECT)
     const fetchUsers = async () => {
         try {
-            const response = await fetch('http://localhost:3001/api/users');
+            const response = await fetch(`${API_BASE}/users`);
             if (!response.ok) throw new Error('네트워크 응답이 실패했습니다.');
             
             const users = await response.json();
@@ -64,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             // POST 요청을 통해 데이터베이스에 회원 등록
-            const response = await fetch('http://localhost:3001/api/register', {
+            const response = await fetch(`${API_BASE}/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -119,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const ids = Array.from(checkedBoxes).map(cb => cb.value);
 
             try {
-                const response = await fetch('http://localhost:3001/api/users', {
+                const response = await fetch(`${API_BASE}/users`, {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',
